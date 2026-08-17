@@ -25,14 +25,18 @@ If you turn on **Sync with iCloud**, Atlas keeps a backup copy of your data (exc
 
 Manual backups ("Back up my data") produce a file that you own and store wherever you choose. It contains your data (excluding chat photos) and never includes any secret keys.
 
-## What leaves your phone: AI coaching
+## What leaves your phone: AI coaching (shared with OpenAI)
 
-Atlas's coach is powered by a third-party AI model (OpenAI). To generate each coaching reply, your phone sends over HTTPS, via our relay server:
+Atlas's coach is powered by a third-party AI service: **OpenAI** (the maker of GPT models). You are asked for your explicit consent in the app, before anything is transmitted, the first time you use the coach.
 
-- Your recent chat messages, including photos you attach for the coach to look at
-- The coaching context the coach needs: your profile, recent workouts, bodyweight and goal figures, protein log, and the coach's memory of you
+When you use the coach, your phone sends over HTTPS, via our relay server, to OpenAI:
 
-Our relay (a Cloudflare Worker) exists only to forward these requests securely — **it does not store your conversations or data**. OpenAI processes the content to generate the reply, subject to OpenAI's API data policies (API content is not used to train their models by default).
+- Your chat messages, including photos you choose to attach for the coach to look at
+- The coaching context the coach needs to reply: your profile (name, goals, focus areas, injuries or limits, training location, equipment, training days), recent workout history, bodyweight and goal figures, protein log entries, and the coach's working memory of you
+
+This is collected from what you type and attach in the chat, and from the workouts and measurements the app records as you train. It is used for exactly one purpose: generating the coach's replies. It is not used for advertising, profiling, or any other purpose.
+
+Our relay (a Cloudflare Worker) exists only to forward these requests securely — **it does not store your conversations or data**. OpenAI processes the content under its API data-usage commitments, which provide protections equivalent to this policy: API content is **not used to train their models**, is retained only briefly for trust-and-safety monitoring, and is then deleted. See OpenAI's API data-usage policies at openai.com for details.
 
 An anonymous, randomly generated device token accompanies requests solely to enforce fair-use rate limits. It contains no personal information and is not linked to your identity.
 
